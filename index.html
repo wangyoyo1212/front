@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 大转盘项目 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>幸运大转盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🎰 幸运大转盘</h1>
+    </header>
+
+    <main class="app-main">
+      <div class="wheel-container">
+        <div class="wheel-wrapper">
+          <div class="pointer"></div>
+          <canvas id="wheelCanvas"></canvas>
+          <button id="spinBtn" class="spin-btn">开始</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="settings-panel">
+          <h2>⚙️ 设置</h2>
+          <div class="setting-item">
+            <label for="durationInput">转动时长（毫秒）</label>
+            <input type="number" id="durationInput" value="3000" min="1000" max="10000" step="100">
+          </div>
+          <div class="setting-item">
+            <label>奖品列表</label>
+            <div id="prizeList" class="prize-list"></div>
+            <button id="addPrizeBtn" class="btn btn-small">+ 添加奖品</button>
+          </div>
+        </section>
+
+        <section class="history-panel">
+          <h2>📜 抽奖记录</h2>
+          <div id="historyList" class="history-list">
+            <p class="empty-tip">暂无抽奖记录</p>
+          </div>
+          <button id="clearHistoryBtn" class="btn btn-small btn-danger">清空记录</button>
+        </section>
+      </aside>
+    </main>
+
+    <div id="resultModal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <h2>🎉 恭喜！</h2>
+        <p id="resultText" class="result-text"></p>
+        <button id="closeModalBtn" class="btn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
